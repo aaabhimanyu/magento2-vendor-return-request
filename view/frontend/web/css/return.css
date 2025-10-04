@@ -1,0 +1,80 @@
+/**
+ * Vendor Return Request Module
+ *
+ * @author    Abhimanyu Kumar Gupta <abhimanyukumargupta@gmail.com>
+ * @link      https://www.linkedin.com/in/aaabhimanyu/
+ */
+.block-return-request-list {
+    background: #ffffff;
+    margin-bottom: 30px;
+}
+
+.block-title {
+    padding: 13px 20px;
+    background: #f8f8f8;
+    border-bottom: 1px solid #e1e1e1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.action.primary {
+    background: #1979c3;
+    border: 1px solid #1979c3;
+    color: #ffffff;
+    padding: 7px 15px;
+    font-size: 14px;
+    border-radius: 3px;
+    text-decoration: none;
+}
+
+.action.primary:hover {
+    background: #006bb4;
+    border-color: #006bb4;
+}
+.status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 70px;
+    text-align: center;
+}
+.status-badge.new {
+    background: #fffbbb;
+    color: #6f4400;
+}
+
+.status-badge.approved {
+    background: #e5f7e1;
+    color: #006400;
+}
+
+.status-badge.rejected {
+    background: #fae5e5;
+    color: #8f0b00;
+}
+
+.reason-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    min-width: 70px;
+    text-align: center;
+}
+.reason-badge.damaged,
+.reason-badge.wrong_item,
+.reason-badge.defective,
+.reason-badge.not_needed,
+.reason-badge.other {
+    background: #e5f5fa;
+    color: #005b8c;
+}
+
+select option:disabled {
+    color: #999;
+    font-style: italic;
+    background-color: #f5f5f5;
+}

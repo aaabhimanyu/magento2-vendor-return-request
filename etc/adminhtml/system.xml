@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * System configuration
+ *
+ * @category Vendor
+ * @package  Vendor_ReturnRequest
+ * @author   Abhimanyu Gupta <abhimanyukumargupta66@gmail.com>
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+<system>
+    <section id="sales" translate="label" sortOrder="300" showInDefault="1" showInWebsite="1" showInStore="1">
+        <group id="return_request" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>Return Request Configuration</label>
+            <!-- Enable Admin Notification Toggle -->
+            <field id="notify_admin_email" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1">
+                <label>Enable Admin Email Notification</label>
+                <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                <comment><![CDATA[
+                        Enable to send email notification to admin when a new return request is submitted.
+                    ]]></comment>
+            </field>
+
+            <!-- Single Email Field -->
+            <field id="admin_notification_email" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1">
+                <label>Admin Notification Email</label>
+                <validate>email</validate>
+                <depends>
+                    <field id="notify_admin_email">1</field>
+                </depends>
+                <comment><![CDATA[
+                        <ul>
+                            <li>Enter email address to receive new return request notifications.</li>
+                            <li>Ex: <code>admin@example.com</code></li>
+                        </ul>
+                    ]]></comment>
+            </field>
+        </group>
+    </section>
+</system>
+</config>

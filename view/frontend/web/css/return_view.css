@@ -1,0 +1,49 @@
+/**
+ * Vendor Return Request Module
+ *
+ * @author    Abhimanyu Kumar Gupta <abhimanyukumargupta@gmail.com>
+ * @link      https://www.linkedin.com/in/aaabhimanyu/
+ */
+.page-title {
+    font-size: 24px;
+    color: #333;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e1e1e1;
+    padding-bottom: 10px;
+}
+.return-request-details {
+    border: 1px solid #e1e1e1;
+    padding: 20px;
+    background: #f9f9f9;
+}
+.return-detail-row {
+    display: flex;
+    margin-bottom: 15px;
+}
+.detail-label {
+    font-weight: 600;
+    width: 160px;
+    color: #555;
+}
+.detail-value {
+    flex: 1;
+    color: #333;
+    word-break: break-word;
+}
+.return-image {
+    max-width: 200px;
+    max-height: 200px;
+    border: 1px solid #ddd;
+    padding: 5px;
+    background: #fff;
+}
+.actions-toolbar {
+    margin-top: 30px;
+}
+.action.back::before {
+    content: '\e617';
+    font-family: 'luma-icons';
+    margin-right: 5px;
+    vertical-align: middle;
+    display: inline-block;
+}

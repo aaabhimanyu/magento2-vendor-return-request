@@ -1,0 +1,130 @@
+<?php
+/**
+ * Vendor Return Request Module
+ *
+ * @author    Abhimanyu Kumar Gupta <abhimanyukumargupta@gmail.com>
+ * @link      https://www.linkedin.com/in/aaabhimanyu/
+ */
+/** @var \Vendor\ReturnRequest\Block\Customer\Request\Form $block */
+
+$orderOptions = $block->getCustomerOrders();
+$reasonOptions = $block->getReturnReasons();
+$escaper = $block->getEscaper();
+$maxSizeInBytes = $block->getMaxFileSize();// File size in bytes (for validator)
+$maxSizeInMB = round($maxSizeInBytes / (1024 * 1024)); // For display
+$allowedExtensions = $block->getAllowedFileExtensions(); // e.g., .jpg,.png
+?>
+
+<?php if (!empty($orderOptions)): ?>
+    <div class="block block-return-request-list">
+        <div class="block-title">
+            <strong><?= $escaper->escapeHtml(__('Submit Return Request')) ?></strong>
+            <a href="<?= $escaper->escapeUrl($block->getBackUrl()) ?>"
+               class="action primary">
+                <span><?= $escaper->escapeHtml(__('Back to List')) ?></span>
+            </a>
+        </div>
+        <form class="form return-request-form"
+              action="<?= $block->escapeUrl($block->getSaveUrl()) ?>"
+              method="post"
+              id="return-request-form"
+              enctype="multipart/form-data"
+              data-mage-init='{"validation":{}}'>
+            <fieldset class="fieldset">
+
+                <!-- Order Dropdown -->
+                <div class="field order-id required">
+                    <label class="label" for="order-id">
+                        <span><?= $escaper->escapeHtml(__('Order #')) ?></span>
+                    </label>
+                    <div class="control">
+                        <select name="order_id" id="order_id" class="admin__control-select"  data-validate="{required:true}">
+                            <option value=""><?= $escaper->escapeHtml(__('Please select ORDER #')) ?></option>
+                            <?php foreach ($block->getCustomerOrders() as $order): ?>
+                                <option value="<?= $block->escapeHtml($order['value']) ?>"
+                                    <?= $order['disabled'] ? 'disabled="disabled"' : '' ?>
+                                    <?= $order['title'] ? 'title="' . $block->escapeHtml($order['title']) . '"' : '' ?>>
+                                    <?= $block->escapeHtml($order['label']) ?>
+                                    <?= $order['disabled'] ? ' (Return Already Requested)' : '' ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                        <!-- Message below the dropdown -->
+                        <p class="note" style="margin-top: 6px; color: #666;">
+                            <?= $escaper->escapeHtml(__('Note: You can only create returns for orders in "Complete" status.')) ?>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Reason Dropdown -->
+                <div class="field reason required">
+                    <label class="label" for="reason">
+                        <span><?= $escaper->escapeHtml(__('Reason Requested')) ?></span>
+                    </label>
+                    <div class="control">
+                        <select name="reason" id="reason" class="select" data-validate="{required:true}">
+                            <option value=""><?= $escaper->escapeHtml(__('Reason Requested For Return')) ?></option>
+                            <?php foreach ($reasonOptions as $option): ?>
+                                <option value="<?= $escaper->escapeHtmlAttr($option['value']) ?>">
+                                    <?= $escaper->escapeHtml($option['label']) ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Description Field -->
+                <div class="field description required">
+                    <label class="label" for="description">
+                        <span><?= $escaper->escapeHtml(__('Description')) ?></span>
+                    </label>
+                    <div class="control">
+                    <textarea name="description" id="description" class="textarea"
+                              placeholder="Description For Return Request"
+                              data-validate="{required:true}"></textarea>
+                    </div>
+                </div>
+
+                <!-- Image Upload -->
+                <div class="field image">
+                    <label class="label" for="image">
+                        <span><?= $escaper->escapeHtml(__('Upload Image (Optional)')) ?></span>
+                    </label>
+                    <div class="control">
+                        <input type="file" name="image" id="image"
+                               class="input-file"
+                               data-max-size="<?= $escaper->escapeHtmlAttr($maxSizeInBytes) ?>"
+                               accept="<?= $escaper->escapeHtmlAttr($allowedExtensions) ?>"/>
+                        <div class="note">
+                            <?= $escaper->escapeHtml(__('Allowed file types: %1', $allowedExtensions)) ?><br>
+                            <?= $escaper->escapeHtml(__('Maximum file size: %1MB', $maxSizeInMB)) ?>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Form Buttons -->
+            <div class="actions-toolbar">
+                <div class="primary">
+                    <button type="submit" class="action submit primary"
+                            title="<?= $escaper->escapeHtml(__('Submit Return Request')) ?>">
+                        <span><?= $escaper->escapeHtml(__('Submit Return Request')) ?></span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+    <!-- JS file upload validator binding -->
+    <script type="text/x-magento-init">
+        {
+            "#return-request-form": {
+                "Vendor_ReturnRequest/js/file-upload-validator": {}
+            }
+        }
+
+    </script>
+<?php else: ?>
+    <div class="message info">
+        <div><?= $escaper->escapeHtml(__('You have no completed orders eligible for return.')) ?></div>
+    </div>
+<?php endif; ?>

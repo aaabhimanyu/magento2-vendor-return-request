@@ -1,0 +1,23 @@
+{
+    "name": "vendor/returnrequest",
+    "description": "Magento 2 Customer Return Request Module",
+    "require": {
+        "php": ">=7.4 <8.5",
+        "magento/framework": "*",
+        "magento/module-customer": "*",
+        "magento/module-sales": "*"
+    },
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": [
+        "proprietary"
+    ],
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Vendor\\ReturnRequest\\": ""
+        }
+    }
+}

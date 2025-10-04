@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<!--
+  Vendor Return Request Module
+  Author: Abhimanyu Kumar Gupta
+  Email : abhimanyukumargupta@gmail.com
+  LinkedIn: https://www.linkedin.com/in/aaabhimanyu/
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="customer_account"/>
+    <head>
+        <css src="Vendor_ReturnRequest::css/return.css" />
+    </head>
+    <body>
+        <referenceBlock name="customer_account_navigation">
+            <action method="setActive">
+                <argument name="path" xsi:type="string">returnrequest/customer/index</argument>
+            </action>
+        </referenceBlock>
+        <referenceContainer name="content">
+            <block class="Vendor\ReturnRequest\Block\Customer\Request\Form"
+                   name="customer.return.form"
+                   template="Vendor_ReturnRequest::customer/form.phtml"
+                   cacheable="false"/>
+        </referenceContainer>
+    </body>
+</page>

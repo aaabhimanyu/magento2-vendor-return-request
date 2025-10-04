@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!--
+  Vendor Return Request Module
+  Author: Abhimanyu Kumar Gupta
+  Email : abhimanyukumargupta@gmail.com
+  LinkedIn: https://www.linkedin.com/in/aaabhimanyu/
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/menu.xsd">
+    <menu>
+        <add id="Vendor_ReturnRequest::returnrequest"
+             title="Return Requests"
+             module="Vendor_ReturnRequest"
+             sortOrder="90"
+             parent="Magento_Sales::sales"
+             action="returnrequest/request/index"
+             resource="Vendor_ReturnRequest::returnrequest" />
+    </menu>
+</config>

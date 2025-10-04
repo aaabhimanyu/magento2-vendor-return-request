@@ -1,0 +1,62 @@
+/**
+ * Vendor Return Request Module
+ *
+ * @author    Abhimanyu Kumar Gupta <abhimanyukumargupta@gmail.com>
+ * @link      https://www.linkedin.com/in/aaabhimanyu/
+ */
+@returnrequest-grey-color: #d6d2d2;
+@returnrequest-black-color: #000;
+.returnrequest.actions-li {
+    display: inline;
+    list-style: none;
+}
+.returnrequest.actions {
+    cursor: pointer;
+    font-size: 0;
+}
+.returnrequest.actions.view:before {
+    content: url('@{baseDir}Vendor_ReturnRequest/images/actions/view.svg');
+    display: inline-block;
+    height: 16px;
+}
+.returnrequest.actions.view.disable{
+    cursor: not-allowed;
+}
+.returnrequest.errors {
+    border: none !important;
+    cursor: pointer;
+    margin: 0;
+    padding: 0 0 2px 0;
+}
+
+.returnrequest.errors div {
+    min-width: 100px !important;
+}
+
+.returnrequest.errors.feed {
+    background: @returnrequest-grey-color none repeat scroll 0 0;
+    border: 1px solid @returnrequest-black-color !important;
+    color: @returnrequest-black-color;
+    content: 'F';
+    display: block;
+    font-weight: bold;
+    line-height: 17px;
+    padding: 0 3px;
+    text-align: center;
+    text-transform: uppercase;
+    visibility: visible;
+}
+
+.returnrequest.errors.validation {
+    background: @returnrequest-grey-color none repeat scroll 0 0;
+    border: 1px solid @returnrequest-black-color !important;
+    color: @returnrequest-black-color;
+    content: 'V';
+    display: block;
+    font-weight: bold;
+    line-height: 17px;
+    padding: 0 3px;
+    text-align: center;
+    text-transform: uppercase;
+    visibility: visible;
+}

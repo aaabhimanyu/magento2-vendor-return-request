@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<!--
+  Vendor Return Request Module
+  Author: Abhimanyu Kumar Gupta
+  Email : abhimanyukumargupta@gmail.com
+  LinkedIn: https://www.linkedin.com/in/aaabhimanyu/
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+<body>
+    <referenceContainer name="content">
+        <uiComponent name="returnrequest_request_listing"/>
+    </referenceContainer>
+</body>
+</page>

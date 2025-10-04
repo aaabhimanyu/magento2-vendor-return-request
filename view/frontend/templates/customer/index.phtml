@@ -1,0 +1,89 @@
+<?php
+/**
+ * Vendor Return Request Module
+ *
+ * @author    Abhimanyu Kumar Gupta <abhimanyukumargupta@gmail.com>
+ * @link      https://www.linkedin.com/in/aaabhimanyu/
+ */
+/** @var \Vendor\ReturnRequest\Block\Customer\Request\Index $block */
+$requests = $block->getRequests();
+$escaper = $block->getEscaper();
+?>
+<div class="block block-return-request-list">
+    <!--For the Button to raise a new request -->
+    <div class="block-title">
+        <strong><?= $escaper->escapeHtml(__('My Orders')) ?></strong>
+        <a href="<?= $escaper->escapeUrl($block->getNewRequestUrl()) ?>"
+           class="action primary">
+            <span><?= $escaper->escapeHtml(__('Request New Return')) ?></span>
+        </a>
+    </div>
+
+    <!--For the Table Content-->
+    <div class="block-content">
+        <?php if (count($requests)): ?>
+            <div class="table-wrapper returns-history">
+                <table class="data table table-return-items" id="my-returns-table">
+                    <caption class="table-caption"><?= $escaper->escapeHtml(__('Returns')) ?></caption>
+                    <thead>
+                    <tr>
+                        <th scope="col" class="col id"><?= $escaper->escapeHtml(__('Return ID')) ?></th>
+                        <th scope="col" class="col order"><?= $escaper->escapeHtml(__('Order #')) ?></th>
+                        <th scope="col" class="col reason"><?= $escaper->escapeHtml(__('Reason')) ?></th>
+                        <th scope="col" class="col status"><?= $escaper->escapeHtml(__('Status')) ?></th>
+                        <th scope="col" class="col date"><?= $escaper->escapeHtml(__('Requested At')) ?></th>
+                        <th scope="col" class="col actions"><?= $escaper->escapeHtml(__('Actions')) ?></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <?php foreach ($requests as $request): ?>
+                        <tr>
+                            <td data-th="<?= $escaper->escapeHtml(__('Return ID')) ?>" class="col id">
+                                <?= $escaper->escapeHtml($request->getId()) ?>
+                            </td>
+                            <td data-th="<?= $escaper->escapeHtml(__('Order #')) ?>" class="col order">
+                                <?= $escaper->escapeHtml($request->getOrderId()) ?>
+                            </td>
+                            <td data-th="<?= $escaper->escapeHtml(__('Reason')) ?>" class="col reason">
+                                <span class="reason-badge <?= strtolower($escaper->escapeHtml($request->getReason())) ?>">
+                                    <?= ucwords(str_replace('_', ' ', $escaper->escapeHtml($request->getReason()))) ?>
+                                </span>
+                            </td>
+                            <td data-th="<?= $escaper->escapeHtml(__('Status')) ?>" class="col status">
+                                <span class="status-badge <?= strtolower($escaper->escapeHtml($request->getStatus())) ?>">
+                                    <?= ucwords(str_replace('_', ' ', $escaper->escapeHtml($request->getStatus()))) ?>
+                                </span>
+                            </td>
+                            <td data-th="<?= $escaper->escapeHtml(__('Requested At')) ?>" class="col date">
+                                <?= $escaper->escapeHtml($block->formatDateTime($request->getCreatedAt())) ?>
+                            </td>
+                            <td data-th="<?= $escaper->escapeHtml(__('Actions')) ?>" class="col actions">
+                                <a href="<?= $escaper->escapeUrl($block->getViewUrl($request)) ?>"
+                                   class="action view">
+                                    <span><?= $escaper->escapeHtml(__('View')) ?></span>
+                                </a>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+            <!--For the Pagination & Total Item Show -->
+            <div class="toolbar toolbar-returns">
+                <div class="pager">
+                    <div class="toolbar-amount">
+                        <span class="toolbar-number">
+                            <?= $escaper->escapeHtml(__('Total %1 item(s)', $requests->getSize())) ?>
+                        </span>
+                    </div>
+                </div>
+            </div>
+            <?= $block->getPagerHtml() ?>
+            <!--For the Pagination & Total Item Show -->
+        <?php else: ?>
+            <div class="message info empty">
+                <span><?= $escaper->escapeHtml(__('You have no return requests.')) ?></span>
+            </div>
+        <?php endif; ?>
+    </div>
+</div>

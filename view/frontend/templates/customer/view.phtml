@@ -1,0 +1,90 @@
+<?php
+/**
+ * Vendor Return Request Module
+ *
+ * @author    Abhimanyu Kumar Gupta <abhimanyukumargupta@gmail.com>
+ * @link      https://www.linkedin.com/in/aaabhimanyu/
+ */
+/** @var \Vendor\ReturnRequest\Block\Customer\Request\View $block */
+$request = $block->getCurrentRequest();
+$imageUrl = !empty($request->getImage()) ?
+    $block->getMediaUrlIfExists($request->getImage())
+    : null;
+?>
+
+<?php if (!empty($request) && $request->getEntityId()): ?>
+<div class="block block-return-request-list">
+    <div class="block-title">
+        <strong><?= $escaper->escapeHtml(__('Request #%1', $request->getEntityId())) ?></strong>
+        <a href="<?= $escaper->escapeUrl($block->getBackUrl()) ?>"
+           class="action primary">
+            <span><?= $escaper->escapeHtml(__('Back to List')) ?></span>
+        </a>
+    </div>
+
+    <div class="block-content">
+        <div class="return-request-view">
+
+            <div class="return-request-details">
+                <div class="return-detail-row">
+                    <div class="detail-label"><?= $escaper->escapeHtml(__('Return ID : ')) ?></div>
+                    <div class="detail-value">#<?= $escaper->escapeHtml($request->getEntityId()) ?></div>
+                </div>
+
+                <div class="return-detail-row">
+                    <div class="detail-label"><?= $escaper->escapeHtml(__('Order ID : ')) ?></div>
+                    <div class="detail-value">#<?= $escaper->escapeHtml($request->getOrderId()) ?></div>
+                </div>
+
+                <div class="return-detail-row">
+                    <div class="detail-label"><?= $escaper->escapeHtml(__('Customer Email : ')) ?></div>
+                    <div class="detail-value"><?= $escaper->escapeHtml($request->getCustomerEmail()) ?></div>
+                </div>
+
+                <div class="return-detail-row">
+                    <div class="detail-label"><?= $escaper->escapeHtml(__('Reason : ')) ?></div>
+                    <div class="detail-value"><?= ucwords(str_replace('_', ' ', $block->escapeHtml($request->getReason()))) ?></div>
+                </div>
+
+                <div class="return-detail-row">
+                    <div class="detail-label"><?= $escaper->escapeHtml(__('Description : ')) ?></div>
+                    <div class="detail-value">
+                        <?= $request->getDescription() ? $escaper->escapeHtml(mb_strimwidth($request->getDescription(), 0, 150, '...')) : __('N/A') ?>
+                    </div>
+                </div>
+
+                <div class="return-detail-row">
+                    <div class="detail-label"><?= $escaper->escapeHtml(__('Status : ')) ?></div>
+                    <div class="detail-value"><?= ucwords(str_replace('_', ' ', $block->escapeHtml($request->getStatus()))) ?></div>
+                </div>
+
+                <div class="return-detail-row">
+                    <div class="detail-label"><?= $escaper->escapeHtml(__('Requested At : ')) ?></div>
+                    <div
+                        class="detail-value"><?= $escaper->escapeHtml($block->formatDateTime($request->getCreatedAt())) ?></div>
+                </div>
+
+                <div class="return-detail-row">
+                    <div class="detail-label"><?= $escaper->escapeHtml(__('Image : ')) ?></div>
+                    <div class="detail-value">
+                        <?php
+                        if ($imageUrl): ?>
+                            <a href="<?= $block->escapeUrl($imageUrl) ?>" target="_blank" rel="noopener noreferrer">
+                                <img src="<?= $block->escapeUrl($imageUrl) ?>"
+                                     alt="<?= $escaper->escapeHtmlAttr(__('Return request image')) ?>"
+                                     class="return-image"/>
+                            </a>
+                        <?php else: ?>
+                            <span style="color: #e22626"><?= $escaper->escapeHtml(__('No image uploaded')) ?></span>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <?php else: ?>
+            <div class="message info empty">
+                <span><?= $escaper->escapeHtml(__('You have no return requests.')) ?></span>
+            </div>
+        <?php endif; ?>
+    </div>
+</div>

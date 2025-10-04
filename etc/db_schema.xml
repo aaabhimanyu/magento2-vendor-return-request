@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<!--
+  Vendor Return Request Module
+  Author: Abhimanyu Kumar Gupta
+  Email : abhimanyukumargupta@gmail.com
+  LinkedIn: https://www.linkedin.com/in/aaabhimanyu/
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="vendor_return_request" resource="default" engine="innodb" comment="Return Requests">
+        <column name="entity_id" xsi:type="int" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column name="order_id" xsi:type="varchar" length="255" nullable="false" comment="Order ID"/>
+        <column name="customer_email" xsi:type="varchar" length="255" nullable="false" />
+        <column name="reason" xsi:type="varchar" length="255" nullable="false" />
+        <column name="description" xsi:type="text" nullable="true" />
+        <column name="image" xsi:type="varchar" length="255" nullable="true" />
+        <column name="status" xsi:type="varchar" length="32" default="new"/>
+        <column name="created_at" xsi:type="timestamp" default="CURRENT_TIMESTAMP"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+    </table>
+
+    <table name="vendor_return_request_status_history" resource="default" engine="innodb" comment="Return Request Status History">
+        <column name="history_id" xsi:type="int" padding="10" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column name="request_id" xsi:type="int" padding="10" unsigned="true" nullable="false" comment="Return Request ID"/>
+        <column name="status" xsi:type="varchar" length="32" nullable="false" comment="Status"/>
+        <column name="comment" xsi:type="varchar" length="255" nullable="true" comment="Comment"/>
+        <column name="created_at" xsi:type="timestamp" on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="history_id"/>
+        </constraint>
+
+        <constraint xsi:type="foreign"
+                    referenceId="FK_RETURN_HISTORY_REQUEST_ID"
+                    table="vendor_returnrequest_history" column="request_id" referenceTable="vendor_return_request"
+                    referenceColumn="entity_id" onDelete="CASCADE"/>
+
+        <index referenceId="VENDOR_RETURN_HISTORY_REQUEST_ID_IDX">
+            <column name="request_id"/>
+        </index>
+    </table>
+
+</schema>
